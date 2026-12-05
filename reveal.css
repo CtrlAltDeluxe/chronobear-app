@@ -139,6 +139,18 @@ body {
   text-wrap: balance;
 }
 
+.announcement-title {
+  display: grid;
+}
+
+.announcement-title > span {
+  grid-area: 1 / 1;
+}
+
+.intro-title {
+  visibility: hidden;
+}
+
 .announcement p {
   margin: 14px 0 0;
   color: #c4cce4;
@@ -280,7 +292,11 @@ body {
     animation: turn-shadow var(--turn) ease-in-out var(--hold) both;
   }
 
-  .announcement h1 {
+  .intro-title {
+    animation: dismiss-intro 0.3s ease-in calc(var(--settle) - 0.4s) both;
+  }
+
+  .download-title {
     animation: reveal-copy 0.65s ease-out calc(var(--settle) - 0.1s) both;
   }
 
@@ -316,6 +332,19 @@ body {
 @keyframes turn-shadow {
   0%, 100% { transform: scaleX(1); }
   51% { transform: scaleX(0.42); }
+}
+
+@keyframes dismiss-intro {
+  from {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  to {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
 @keyframes reveal-copy {
