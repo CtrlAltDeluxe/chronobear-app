@@ -6,6 +6,7 @@
   --hold: 1.6s;
   --turn: 1.8s;
   --settle: calc(var(--hold) + var(--turn));
+  --title-swap: calc(var(--hold) + var(--turn) / 2);
 }
 
 * {
@@ -293,11 +294,14 @@ body {
   }
 
   .intro-title {
-    animation: dismiss-intro 0.3s ease-in calc(var(--settle) - 0.4s) both;
+    align-self: center;
+    visibility: visible;
+    animation: dismiss-intro 0.3s ease-in calc(var(--title-swap) - 0.3s) forwards;
   }
 
   .download-title {
-    animation: reveal-copy 0.65s ease-out calc(var(--settle) - 0.1s) both;
+    visibility: hidden;
+    animation: reveal-copy 0.65s ease-out var(--title-swap) both;
   }
 
   .announcement p {
